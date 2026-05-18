@@ -3,6 +3,9 @@
 dtbo-$(CONFIG_ARCH_WAIPIO) += \
 	waipio-qca6490-bt.dtbo
 
+dtbo-$(CONFIG_ARCH_KALAMA) += \
+	kalama-bt.dtbo
+
 dtbo-$(CONFIG_ARCH_PARROT) += \
 	parrot-wcn3990-bt.dtbo
 
