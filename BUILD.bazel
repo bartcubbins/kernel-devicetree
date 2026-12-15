@@ -1,0 +1,40 @@
+# Device trees of the Sony platforms.
+
+load("//build:somc.bzl", "KERNEL")
+load("//devicetree:devicetree.bzl", "define_devicetrees", "dt_headers")
+load("//devicetree:qcom/socs.bzl", "SOCS")
+load("//devicetree:somc/platforms.bzl", "PLATFORMS")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "dt_srcs",
+    srcs = glob([
+        "qcom/**/*.dts",
+        "qcom/**/*.dtsi",
+        "qcom/**/*.h",
+        "somc/**/*.dts",
+        "somc/**/*.dtsi",
+        "somc/**/*.h",
+    ]),
+)
+
+dt_headers(
+    name = "dt_bindings",
+    hdrs = {
+        "//modules/audio:include/bindings/audio-codec-port-types.h": "bindings/audio-codec-port-types.h",
+        "//modules/audio:include/bindings/qcom,audio-ext-clk.h": "bindings/qcom,audio-ext-clk.h",
+        "//modules/audio:include/bindings/qcom,gpr.h": "bindings/qcom,gpr.h",
+        "//modules/audio:include/bindings/qcom,lpass-cdc-clk-rsc.h": "bindings/qcom,lpass-cdc-clk-rsc.h",
+        "//modules/camera:dt-bindings/msm-camera.h": "dt-bindings/msm-camera.h",
+        "//modules/synx:dt-bindings/ipclite-signals.h": "dt-bindings/ipclite-signals.h",
+    },
+    kernel = KERNEL + ":somc_dt_bindings",
+)
+
+define_devicetrees(
+    socs = SOCS,
+    platforms = PLATFORMS,
+    srcs = [":dt_srcs"],
+    includes = [":dt_bindings"],
+)
