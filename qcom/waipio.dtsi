@@ -2795,19 +2795,6 @@
 #include "msm-rdbg.dtsi"
 #include "waipio-thermal.dtsi"
 #include "waipio-walt.dtsi"
-#include "audio/waipio-audio.dtsi"
-#include "bt/waipio-qca6490-bt.dtsi"
-#include "camera/waipio-camera.dtsi"
-#include "display/waipio-sde.dtsi"
-#include "dsp/waipio-dsp.dtsi"
-#include "eva/waipio-eva.dtsi"
-#include "graphics/waipio-gpu.dtsi"
-#include "graphics/waipio-gpu-pwrlevels.dtsi"
-#include "data/waipio-ipa.dtsi"
-#include "mmrm/waipio-mmrm.dtsi"
-#include "mmrm/waipio-mmrm-test.dtsi"
-#include "video/waipio-vidc.dtsi"
-#include "wlan/waipio-qca6490.dtsi"
 
 &qupv3_se20_4uart {
 	status = "ok";

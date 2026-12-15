@@ -60,6 +60,22 @@
 			qcom,supply-disable-load = <0>;
 		};
 	};
+
+	/* display_panel_vddio */
+	display_gpio_regulator@1 {
+		gpio = <&pm6150l_gpios 9 1>;
+		enable-active-low;
+	};
+
+	/* display_panel_extvdd */
+	display_gpio_regulator@3 {
+		status = "disabled";
+	};
+
+	/* display_panel_ibb */
+	display_panel_ibb_stub {
+		status = "disabled";
+	};
 };
 
 &sde_dsi {
@@ -67,19 +83,6 @@
 	/delete-property/ extvdd-supply;
 
 	vddr-supply = <&display_panel_vddr>;
-};
-
-&display_panel_vddio {
-	gpio = <&pm6150l_gpios 9 1>;
-	enable-active-low;
-};
-
-&display_panel_ibb {
-	status = "disabled";
-};
-
-&display_panel_extvdd {
-	status = "disabled";
 };
 
 &pm6150l_gpios {

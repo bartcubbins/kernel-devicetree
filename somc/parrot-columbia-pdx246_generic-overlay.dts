@@ -1,9 +1,9 @@
 /dts-v1/;
 /plugin/;
 
-#include "../qcom/parrot-qrd.dtsi"
-#include "../qcom/parrot-qrd-pm7250b.dtsi"
-#include "../qcom/wlan/parrot-wcn3990.dtsi"
+#include "qcom/parrot-qrd.dtsi"
+#include "qcom/parrot-qrd-pm7250b.dtsi"
+#include "qcom/wlan/parrot-wcn3990.dtsi"
 #include "parrot-columbia-pdx246_generic.dtsi"
 
 / {

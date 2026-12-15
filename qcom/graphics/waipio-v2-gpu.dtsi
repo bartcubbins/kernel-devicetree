@@ -1,3 +1,5 @@
+#include "waipio-gpu.dtsi"
+
 &msm_gpu {
 	compatible = "qcom,adreno-gpu-gen7-0-1", "qcom,kgsl-3d0";
 

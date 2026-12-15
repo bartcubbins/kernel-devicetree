@@ -16,7 +16,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	touchscreen@48 {
+	sec_touchscreen: touchscreen@48 {
 		compatible = "sec,sec_ts";
 		reg = <0x48>;
 		sec,irq_gpio = <&tlmm 21 0x2008>;
@@ -48,7 +48,5 @@
 		sec,rejection_area_landscape = <150 20 200 60>;
 		sec,rejection_area_portrait_ge = <200 200>;
 		sec,rejection_area_landscape_ge = <200 200 200 200>;
-
-		panel = <&dsi_3>;
 	};
 };

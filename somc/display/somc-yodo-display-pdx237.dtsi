@@ -32,3 +32,11 @@
 &sde_dsi {
 	qcom,dsi-default-panel = <&dsi_9>;
 };
+
+&battery_charger {
+	qcom,display-panels = <&dsi_9>;
+};
+
+&lxs_touchscreen {
+	panel = <&dsi_9>;
+};

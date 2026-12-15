@@ -1,4 +1,4 @@
-#include <dt-bindings/soc/ipclite-signals.h>
+#include <dt-bindings/ipclite-signals.h>
 
 &soc {
 	#address-cells = <1>;

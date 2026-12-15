@@ -25,6 +25,21 @@
 			qcom,supply-post-off-sleep = <10>;
 		};
 	};
+
+	/* display_panel_vddio */
+	display_gpio_regulator@1 {
+		gpio = <&pm6150l_gpios 9 1>;
+	};
+
+	/* display_panel_extvdd */
+	display_gpio_regulator@3 {
+		status = "disabled";
+	};
+
+	/* display_panel_ibb */
+	display_panel_ibb_stub {
+		status = "disabled";
+	};
 };
 
 &sde_dsi {
@@ -33,18 +48,6 @@
 
 	pinctrl-0 = <&sde_te_active>;
 	pinctrl-1 = <&sde_te_suspend>;
-};
-
-&display_panel_vddio {
-	gpio = <&pm6150l_gpios 9 1>;
-};
-
-&display_panel_ibb {
-	status = "disabled";
-};
-
-&display_panel_extvdd {
-	status = "disabled";
 };
 
 &sde_dsi_active {

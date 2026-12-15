@@ -1,38 +1,77 @@
-&qupv3_se11_i2c {
-	pinctrl-0 = <&sm_gpio_68 &sm_gpio_69>;
-	pinctrl-1 = <&sm_gpio_68_suspend &sm_gpio_69_suspend>;
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&qupv3_se14_i2c {
+	pinctrl-0 = <&sm_gpio_52 &sm_gpio_53>;
+	pinctrl-1 = <&sm_gpio_52_suspend &sm_gpio_53_suspend>;
 	qcom,clk-freq-out = <1000000>;
 	status = "okay";
 
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	cs35l45_l: cs35l45@30 {
-		compatible = "cirrus,cs35l45";
-		reg = <0x30>;
+	cs35l41_l: L-cs35l41@40 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x40>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <182 IRQ_TYPE_LEVEL_LOW>;
 		reset-gpios = <&tlmm 183 0>;		/*GPIO_ACTIVE_HIGH = 0*/
 		pinctrl-names = "default";
 		pinctrl-0 = <&sm_gpio_182>, <&sm_gpio_183>;
-		cirrus,asp-sdout-hiz-ctrl = <0x3>;
-		cirrus,dsp-part-name = "L-cs35l45";
-		cirrus,gpio-ctrl2 {
-			gpio-ctrl = <0x2>;
+		cirrus,boost-peak-milliamp = <4000>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,asp-sdout-hiz = <3>;
+		cirrus,gpio-config2 {
+			cirrus,gpio-src-select = <0x2>;
+			cirrus,gpio-output-enable;
 		};
 	};
 
-	cs35l45_r: cs35l45@31 {
-		compatible = "cirrus,cs35l45";
-		reg = <0x31>;
+	cs35l41_r: R-cs35l41@41 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x41>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <182 IRQ_TYPE_LEVEL_LOW>;
 		reset-gpios = <&tlmm 183 0>;		/*GPIO_ACTIVE_HIGH = 0*/
-		cirrus,asp-sdout-hiz-ctrl = <0x3>;
-		cirrus,dsp-part-name = "R-cs35l45";
-		cirrus,gpio-ctrl2 {
-			gpio-ctrl = <0x2>;
+		cirrus,right-channel-amp;
+		cirrus,boost-peak-milliamp = <4000>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,asp-sdout-hiz = <3>;
+		cirrus,gpio-config2 {
+			cirrus,gpio-src-select = <0x2>;
+			cirrus,gpio-output-enable;
 		};
+	};
+};
+
+&qupv3_se19_i2c {
+	pinctrl-0 = <&sm_gpio_72 &sm_gpio_73>;
+	pinctrl-1 = <&sm_gpio_72_suspend &sm_gpio_73_suspend>;
+	qcom,clk-freq-out = <1000000>;
+	status = "okay";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	cs40l25a: cs40l25a@40 {
+		compatible = "cirrus,cs40l25a";
+		reg = <0x40>;
+		reset-gpios = <&tlmm 74 0>;		/*GPIO_ACTIVE_HIGH = 0*/
+		interrupt-parent = <&tlmm>;
+		interrupts = <75 IRQ_TYPE_LEVEL_LOW>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,boost-ipk-milliamp = <3500>;
+		cirrus,hiber-enable;
+		cirrus,fw-id-remap = <0x1400D0>;
+		cirrus,f0-default = <2801664>;
+		cirrus,f0-min = <2637824>;
+		cirrus,f0-max = <2965504>;
+		/* cirrus,redc-default = <223787>; */
+		/* cirrus,redc-min = <111893>; */
+		/* cirrus,redc-max = <447574>; */
+		cirrus,auto-recovery;
 	};
 };
 
@@ -49,48 +88,15 @@
 		qcom,tlmm-pins = <176 181>;
 		#gpio-cells = <0>;
 	};
-};
 
-&qupv3_se10_i2c {
-	pinctrl-0 = <&sm_gpio_64 &sm_gpio_65>;
-	pinctrl-1 = <&sm_gpio_64_suspend &sm_gpio_65_suspend>;
-	qcom,clk-freq-out = <1000000>;
-	status = "okay";
-
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	cs40l25a: cs40l25a@40 {
-		compatible = "cirrus,cs40l25a";
-		reg = <0x40>;
-		reset-gpios = <&tlmm 66 0>;		/*GPIO_ACTIVE_HIGH = 0*/
-		interrupt-parent = <&tlmm>;
-		interrupts = <67 IRQ_TYPE_LEVEL_LOW>;
-		cirrus,boost-ind-nanohenry = <1000>;
-		cirrus,boost-cap-microfarad = <15>;
-		cirrus,boost-ipk-milliamp = <3500>;
-		cirrus,hiber-enable;
-		cirrus,fw-id-remap = <0x1400D0>;
-		cirrus,f0-default = <2768896>;
-		cirrus,f0-min = <2605056>;
-		cirrus,f0-max = <2932736>;
-		cirrus,redc-default = <355821>;
-		cirrus,redc-min = <302112>;
-		cirrus,redc-max = <409530>;
-		cirrus,auto-recovery;
-	};
-};
-
-&spf_core_platform {
 	cdc_pri_mi2s_gpios: pri_mi2s_pinctrl {
 		compatible = "qcom,msm-cdc-pinctrl";
 		pinctrl-names = "aud_active", "aud_sleep";
-		pinctrl-0 = <&i2s0_sck_active &i2s0_ws_active
-			 &i2s0_sd0_active>;
-		pinctrl-1 = <&i2s0_sck_sleep &i2s0_ws_sleep
-			 &i2s0_sd0_sleep>;
+		pinctrl-0 = <&pri_mi2s_sck_active &pri_mi2s_ws_active
+			 &pri_mi2s_sd0_active>;
+		pinctrl-1 = <&pri_mi2s_sck_sleep &pri_mi2s_ws_sleep
+			 &pri_mi2s_sd0_sleep>;
 		#gpio-cells = <0>;
-		status = "ok";
 	};
 };
 
@@ -98,7 +104,7 @@
 	qcom,num-macros = <3>;
 };
 
-&kalama_snd{
+&waipio_snd {
 	qcom,audio-routing =
 		"AMIC1", "Analog Mic1",
 		"AMIC1", "MIC BIAS1",
@@ -121,15 +127,13 @@
 		"VA AMIC5", "Analog Mic5",
 		"VA AMIC5", "VA MIC BIAS4",
 		"TX DMIC0", "Digital Mic0",
-		"TX DMIC0", "MIC BIAS3",
+		"Digital Mic0", "MIC BIAS3",
 		"TX DMIC1", "Digital Mic1",
-		"TX DMIC1", "MIC BIAS3",
+		"Digital Mic1", "MIC BIAS3",
 		"TX DMIC2", "Digital Mic2",
-		"TX DMIC2", "MIC BIAS1",
+		"Digital Mic2", "MIC BIAS1",
 		"TX DMIC3", "Digital Mic3",
-		"TX DMIC3", "MIC BIAS1",
-		"TX DMIC5", "Digital Mic5",
-		"TX DMIC5", "MIC BIAS4",
+		"Digital Mic3", "MIC BIAS1",
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_AUX", "AUX_OUT",
@@ -143,88 +147,92 @@
 		"VA_AIF1 CAP", "VA_SWR_CLK",
 		"VA_AIF2 CAP", "VA_SWR_CLK",
 		"VA_AIF3 CAP", "VA_SWR_CLK",
-		"VA_AIF3 CAP", "VA_SWR_CLK",
 		"VA DMIC0", "Digital Mic0",
 		"VA DMIC1", "Digital Mic1",
 		"VA DMIC2", "Digital Mic2",
 		"VA DMIC3", "Digital Mic3",
-		"VA DMIC5", "Digital Mic5",
-		"VA DMIC0", "VA MIC BIAS3",
-		"VA DMIC1", "VA MIC BIAS3",
-		"VA DMIC2", "VA MIC BIAS1",
-		"VA DMIC3", "VA MIC BIAS1",
-		"VA DMIC5", "VA MIC BIAS4";
-
+		"Digital Mic0", "VA MIC BIAS3",
+		"Digital Mic1", "VA MIC BIAS3",
+		"Digital Mic2", "VA MIC BIAS1",
+		"Digital Mic3", "VA MIC BIAS1";
 	qcom,msm-mbhc-usbc-audio-supported = <0>;
 	qcom,msm-mbhc-hphl-swh = <1>;
 	qcom,msm-mbhc-gnd-swh = <1>;
 
 	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
-		      <&cs35l45_l>, <&cs35l45_r>,
+		      <&cs35l41_l>, <&cs35l41_r>,
 		      <&cs40l25a>,
 		      <&wcd938x_codec>;
 	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
-			    "cs35l45_l", "cs35l45_r",
-			    "cs40l2x-codec",
-			    "wcd938x_codec";
+			   "cs35l41_l", "cs35l41_r",
+			   "cs40l2x-codec",
+			   "wcd938x_codec";
 	qcom,wsa-max-devs = <0>;
 	qcom,sen-mi2s-gpios = <&cdc_sen_mi2s_gpios>;
 	qcom,pri-mi2s-gpios = <&cdc_pri_mi2s_gpios>;
 };
 
-&wsa_macro {
+&wsa_macro{
 	status = "disabled";
 };
 
-&wsa_swr_gpios {
+&wsa883x_0221{
 	status = "disabled";
 };
 
-&wsa2_swr_gpios {
+&wsa883x_0222{
 	status = "disabled";
 };
 
-&wsa884x_0220 {
+&wsa883x_2_0221{
 	status = "disabled";
 };
 
-&wsa884x_0221 {
+&wsa883x_2_0222{
 	status = "disabled";
 };
 
-&wsa884x_2_0220 {
+&wsa_swr_gpios{
 	status = "disabled";
 };
 
-&wsa884x_2_0221 {
+&wsa2_swr_gpios{
 	status = "disabled";
 };
 
-&wsa_spkr_en02 {
+&wsa_spkr_en1{
 	status = "disabled";
 };
 
-&wsa_spkr_en13 {
+&wsa_spkr_en2{
 	status = "disabled";
 };
 
-&swr1 {
+&wsa2_spkr_en1{
+	status = "disabled";
+};
+
+&wsa2_spkr_en2{
+	status = "disabled";
+};
+
+&swr1{
 	qcom,swr-num-dev = <1>;
 };
 
-&swr_haptics {
+&swr_haptics{
 	status = "disabled";
 };
 
-&swr2 {
+&swr2{
 	qcom,swr-num-dev = <1>;
 };
 
-&wcd938x_codec {
+&wcd938x_codec{
 	qcom,cdc-vdd-mic-bias-voltage = <3400000 3960000>;
 };
 
-&cdc_dmic01_clk_active  {
+&cdc_dmic01_clk_active {
 	config {
 		drive-strength = <2>;
 	};
@@ -284,24 +292,21 @@
 	};
 };
 
-&i2s0_sck_active {
+&pri_mi2s_sck_active  {
 	config {
 		drive-strength = <2>;
 	};
 };
 
-&i2s0_ws_active {
+&pri_mi2s_ws_active {
 	config {
 		drive-strength = <2>;
 	};
 };
 
-&i2s0_sd0_active {
+&pri_mi2s_sd0_active {
 	config {
 		drive-strength = <2>;
 	};
 };
 
-&fm_i2s1_gpios {
-	status = "disabled";
-};

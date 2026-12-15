@@ -1,8 +1,8 @@
 /dts-v1/;
 /plugin/;
 
-#include "../qcom/waipio-qrd.dtsi"
-#include "../qcom/waipio-pm8010-spmi.dtsi"
+#include "qcom/waipio-qrd.dtsi"
+#include "qcom/waipio-pm8010-spmi.dtsi"
 #include "waipio-nagara-pdx223_generic.dtsi"
 
 / {

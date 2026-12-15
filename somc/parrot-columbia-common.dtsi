@@ -180,7 +180,7 @@
 	qcom,i2c-touch-active = "focaltech,fts";
 	status = "okay";
 
-	focaltech@38 {
+	focaltech_touchscreen: focaltech@38 {
 		compatible = "focaltech,fts";
 		reg = <0x38>;
 		interrupt-parent = <&tlmm>;
@@ -195,8 +195,6 @@
 		pinctrl-0 = <&ts_active>;
 		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
 		pinctrl-2 = <&ts_release>;
-
-		panel = <&dsi_samsung_amoled_cmd>;
 	};
 };
 

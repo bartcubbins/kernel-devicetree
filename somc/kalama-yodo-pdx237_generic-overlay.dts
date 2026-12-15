@@ -1,7 +1,7 @@
 /dts-v1/;
 /plugin/;
 
-#include "../qcom/kalama-qrd.dtsi"
+#include "qcom/kalama-qrd.dtsi"
 #include "kalama-yodo-pdx237_generic.dtsi"
 
 / {

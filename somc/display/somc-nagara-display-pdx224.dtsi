@@ -34,3 +34,10 @@
 	qcom,dsi-default-panel = <&dsi_3>;
 };
 
+&battery_charger {
+	qcom,display-panels = <&dsi_3>;
+};
+
+&sec_touchscreen {
+	panel = <&dsi_3>;
+};

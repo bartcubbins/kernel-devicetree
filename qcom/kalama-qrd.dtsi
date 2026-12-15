@@ -4,9 +4,6 @@
 
 #include "kalama-pmic-overlay.dtsi"
 #include "kalama-thermal-overlay.dtsi"
-#include "audio/kalama-audio-qrd.dtsi"
-#include "display/kalama-sde-display-qrd.dtsi"
-//#include "camera/kalama-camera-sensor-qrd.dtsi"
 
 &sdhc_2 {
 	status = "ok";

@@ -1,10 +1,4 @@
 #include "kalama.dtsi"
-#include "eSE/kalama-v2-ese-common.dtsi"
-#include "graphics/kalama-v2-gpu.dtsi"
-#include "graphics/kalama-v2-gpu-pwrlevels.dtsi"
-#include "mmrm/kalama-v2-mmrm.dtsi"
-#include "mmrm/kalama-v2-mmrm-test.dtsi"
-#include "video/kalama-v2-vidc.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Kalama v2 SoC";

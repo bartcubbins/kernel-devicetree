@@ -12,7 +12,7 @@
 
 &qupv3_se4_i2c  {				// indicates parent device : I2C_1 adapter block
 	status = "ok";
-	sw82907@28 {				// define new client device(sw82907), slave addr is 0x28
+	lxs_touchscreen: sw82907@28 {				// define new client device(sw82907), slave addr is 0x28
 		status = "okay";
 		compatible = "lxs,sw82907";	// compatible name (see touch_sw82907.c)
 		reg = <0x28>;				// slave addr. : 0x28
@@ -62,7 +62,5 @@
 		panel_spec = "sw82907_test_spec_v0.1.txt";
 
 		self_test = "sw82907_self_test.txt";
-
-		panel = <&dsi_1>;
 	};
 };

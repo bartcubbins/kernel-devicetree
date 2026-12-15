@@ -1,0 +1,14 @@
+/dts-v1/;
+/plugin/;
+
+#include "qcom/display/parrot-sde-display-qrd.dtsi"
+#include "somc-elbe-display-common.dtsi"
+#include "somc-elbe-display-pdx257.dtsi"
+
+/ {
+	model = "Sony Corporation. PDX-257(Parrot QRD)";
+	compatible = "somc,pdx257-generic", "qcom,parrot-qrd",
+			"qcom,parrot", "qcom,qrd";
+	qcom,msm-id = <663 0x10000>;
+	qcom,board-id = <0x1000B 0>;
+};

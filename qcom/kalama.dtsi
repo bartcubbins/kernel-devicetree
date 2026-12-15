@@ -3682,21 +3682,6 @@
 #include "msm-rdbg.dtsi"
 #include "kalama-thermal.dtsi"
 #include "kalama-walt.dtsi"
-#include "audio/kalama-audio.dtsi"
-#include "bt/kalama-bt.dtsi"
-#include "camera/kalama-camera.dtsi"
-#include "data/kalama-ipa.dtsi"
-#include "display/kalama-sde.dtsi"
-#include "dsp/kalama-dsp.dtsi"
-#include "eSE/kalama-ese-common.dtsi"
-#include "eva/kalama-eva.dtsi"
-#include "graphics/kalama-gpu.dtsi"
-#include "graphics/kalama-gpu-pwrlevels.dtsi"
-#include "mm/hw_fence/kalama-hw-fence.dtsi"
-#include "mmrm/kalama-mmrm.dtsi"
-#include "mmrm/kalama-mmrm-test.dtsi"
-#include "video/kalama-vidc.dtsi"
-#include "wlan/kalama-cnss.dtsi"
 
 &qupv3_se7_2uart {
 	status = "ok";

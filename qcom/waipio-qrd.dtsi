@@ -3,9 +3,6 @@
 
 #include "waipio-pmic-overlay.dtsi"
 #include "waipio-thermal-overlay.dtsi"
-#include "audio/waipio-audio-qrd.dtsi"
-#include "display/waipio-sde-display-qrd.dtsi"
-//#include "camera/waipio-camera-sensor-qrd.dtsi"
 
 &ufsphy_mem {
 	compatible = "qcom,ufs-phy-qmp-v4-waipio";
